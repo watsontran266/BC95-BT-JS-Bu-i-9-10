@@ -1,33 +1,34 @@
 export const state = {
     danhSachNV: [
         {
-            taiKhoan: "nguyen-van-a",
+            taiKhoan: "1234",
             hoTen: "Nguyễn Văn A",
             email: "nguyen.van.a@email.com",
+            matKhau: "Abcd@123",
             ngayLamViec: "01/01/2020",
             chucVu: "Nhân viên",
-            luong: "15,000,000"
+            luongCB: 5000000,
+            gioLam: 180
         }
-    ], // lưu trữ danh sách nhân viên
+    ],
     editingNV: null
 }
 
-// define các element cần thao tác với DOM ở đây để tiện sử dụng lại
-export const elements = {
-    taiKhoan: document.getElementById("tknv"),
-    hoTen: document.getElementById("name"),
-    email: document.getElementById("email"),
-    matKhau: document.getElementById("password"),
-    ngayLam: document.getElementById("datepicker"),
-    luongCB: document.getElementById("luongCB"),
-    chucVu: document.getElementById("chucvu"),
-    gioLam: document.getElementById("gioLam"),
-    btnThemNV: document.getElementById("btnThem"),
-    btnTaoNVModal: document.getElementById("btnThemNV"),
-    btnCapNhat: document.getElementById("btnCapNhat"),
-    tableDanhSachNV: document.getElementById("tableDanhSach"),
+export const elements = {}
 
-    // modal thêm/sửa nhân viên
-    modal: document.getElementById("myModal"),
-    titleModel: document.getElementById("header-title")
+export const setElements = () => {
+    elements.taiKhoan = document.getElementById("tknv")
+    elements.hoTen = document.getElementById("name")
+    elements.email = document.getElementById("email")
+    elements.matKhau = document.getElementById("password")
+    elements.ngayLam = document.getElementById("datepicker")
+    elements.luongCB = document.getElementById("luongCB")
+    elements.chucVu = document.getElementById("chucvu")
+    elements.gioLam = document.getElementById("gioLam")
+    elements.btnThemNV = document.getElementById("btnThem")
+    elements.btnTaoNVModal = document.getElementById("btnThemNV")
+    elements.btnCapNhat = document.getElementById("btnCapNhat")
+    elements.tableDanhSachNV = document.getElementById("tableDanhSach")
+    elements.modal = document.getElementById("myModal")
+    elements.titleModel = document.getElementById("header-title")
 }

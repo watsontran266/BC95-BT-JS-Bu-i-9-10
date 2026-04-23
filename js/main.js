@@ -1,28 +1,72 @@
-// DOMContentLoaded là sự kiện được kích hoạt khi DOM đã được tải xong,
-
-import { elements } from "./dashboard/core.js"
-import { themNV } from "./dashboard/crud-flow.js"
+import { elements, state, setElements } from "./dashboard/core.js"
+import { themNV, capNhatNV, loadFromLocal } from "./dashboard/crud-flow.js"
 import { renderDanhSachNV } from "./dashboard/ui-flow.js"
 
-// lúc này chúng ta có thể an toàn thao tác với DOM
 document.addEventListener("DOMContentLoaded", () => {
-    console.log("DOM đã được tải xong, có thể thao tác với DOM tại đây")
 
-    // state để lưu trữ dữ liệu: danh sách nhân viên, nhân viên đang được
-    // chỉnh sửa, trạng thái hiển thị modal,...
+    setElements()
 
-    // thêm event click cho nút "Thêm nhân viên" để hiển thị modal thêm nhân viên
+    loadFromLocal()
+    renderDanhSachNV()
+
+    const setAddMode = () => {
+        elements.btnTaoNVModal.style.display = "inline-block"
+        elements.btnCapNhat.style.display = "none"
+    }
+
+
+   
     elements.btnThemNV.addEventListener("click", () => {
-        // hiển thị modal thêm nhân viên
-        elements.modal.style.display = "block"
-        elements.modal.classList.add("show")
-        // set tiêu đề cho modal
-        elements.titleModel.innerText = "Thêm nhân viên"
 
-        // gọi hàm thêm nhân viên mới
+        setAddMode()  
+
+        elements.titleModel.innerText = "Thêm nhân viên"
+        elements.taiKhoan.value = ""
+        elements.hoTen.value = ""
+        elements.email.value = ""
+        elements.matKhau.value = ""       
+        elements.ngayLam.value = ""
+        elements.chucVu.value = "Chọn chức vụ"
+        elements.luongCB.value = ""
+        elements.gioLam.value = ""
+        elements.taiKhoan.disabled = false
+        state.editingNV = null
+
+        
+        document.querySelectorAll(".sp-thongbao").forEach(el => {
+            el.innerText = ""
+            el.style.display = "none"
+        })
+
+        $("#myModal").modal("show")
+    })
+
+    //  THÊM
+    elements.btnTaoNVModal.addEventListener("click", () => {
         themNV()
     })
 
-    // Bài 1: render danh sách nhân viên
-    renderDanhSachNV()
+    // CẬP NHẬT
+    elements.btnCapNhat.addEventListener("click", () => {
+        capNhatNV()
+    })
+
+    // SEARCH
+    document.getElementById("searchName").addEventListener("input", (e) => {
+
+        const keyword = e.target.value.toLowerCase()
+
+        const filtered = state.danhSachNV.filter(nv => {
+            const xepLoai =
+                nv.gioLam >= 192 ? "xuất sắc" :
+                nv.gioLam >= 176 ? "giỏi" :
+                nv.gioLam >= 160 ? "khá" :
+                "trung bình"
+
+            return xepLoai.includes(keyword)
+        })
+
+        renderDanhSachNV(filtered)
+    })
+
 })
